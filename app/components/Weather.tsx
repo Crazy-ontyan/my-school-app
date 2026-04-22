@@ -1,0 +1,55 @@
+
+import Image from "next/image";
+
+export default async function Weather() {
+  const nowWeatherRes = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || ''}/api/nowWeather`);
+  const forecastRes = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || ''}/api/forecast`);
+
+  if(!nowWeatherRes.ok) return <div>今の天気を取得できませんでした</div>;
+  if(!forecastRes.ok) return <div>天気予報を取得できませんでした</div>;
+  const nowWeatherData = await nowWeatherRes.json();
+  const forecastData = await forecastRes.json();
+  const nowTemp = Math.round(nowWeatherData.main.temp)
+
+  return (
+    <div className="mx-4">
+      <div className="border-b border-zinc-700">
+        <div className="flex justify-center p-7">
+          <div>
+            <div className="font-bold text-2xl">Kagawa.Takuma</div>
+            <div className="font-extrabold text-5xl mt-3">{nowTemp ?? "--"}℃</div>
+          </div>
+          <Image
+            src="/sunnycloud.svg"
+            alt=""
+            width={80}
+            height={80}
+            className="mt-5 ml-10"
+          />
+        </div>
+      </div>
+      <div className="flex mb-4">
+        <div className="border-r border-zinc-700 m-2 ml-10 pr-8">
+          <div className="text-lg">{forecastData[0].label}</div>
+          <div className="flex m-2">
+            <Image src="/sunnycloud.svg" alt="" width={50} height={50} />
+            <div className="ml-4">
+              <div>{forecastData[0].maxTemp}℃</div>
+              <div>{forecastData[0].minTemp}℃</div>
+            </div>
+          </div>
+        </div>
+        <div className="m-2 pl-5">
+          <div className="text-lg">{forecastData[1].label}</div>
+          <div className="flex m-2">
+            <Image src="/sunnycloud.svg" alt="" width={50} height={50} />
+            <div className="ml-4">
+              <div>{forecastData[1].maxTemp}℃</div>
+              <div>{forecastData[1].minTemp}℃</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
