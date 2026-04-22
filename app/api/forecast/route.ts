@@ -34,12 +34,14 @@ export async function GET() {
         maxTemp: Math.round(tomorrowMaxTemp),
         minTemp: Math.round(tomorrowMinTemp),
         description: tomorrowMainWeather.weather[0].description,
+        id: tomorrowMainWeather.weather[0].id,
         icon: tomorrowMainWeather.weather[0].icon
       },
       {label: "明後日",
         maxTemp: Math.round(day_of_tomorrowMaxTemp),
         minTemp: Math.round(day_of_tomorrowMinTemp),
         description: day_of_tomorrowMainWeather.weather[0].description,
+        id: day_of_tomorrowMainWeather.weather[0].id,
         icon: day_of_tomorrowMainWeather.weather[0].icon
       }
     ];

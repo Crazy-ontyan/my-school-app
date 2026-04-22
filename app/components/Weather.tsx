@@ -9,7 +9,20 @@ export default async function Weather() {
   if(!forecastRes.ok) return <div>天気予報を取得できませんでした</div>;
   const nowWeatherData = await nowWeatherRes.json();
   const forecastData = await forecastRes.json();
-  const nowTemp = Math.round(nowWeatherData.main.temp)
+  const nowTemp = Math.round(nowWeatherData.main.temp);
+  console.log(forecastData);
+
+  const nowConditionId = nowWeatherData.weather[0].id
+  const tomorrowConditionId = forecastData[0].id;
+  const day_of_tomorrowConditionId = forecastData[1].id;
+
+  // IDに基づいてアイコンや背景を出し分ける
+  const getStatusWeather = (id:any) => {
+    if (id >= 200 && id < 300) return "/weather/thunder.svg"; // 雷
+    if (id >= 500 && id < 600) return "/weather/rainy.svg"; // 雨
+    if (id === 800) return "/weather/sunny.svg";            // 快晴
+    return "/weather/cloudy.svg";
+  };
 
   return (
     <div className="mx-4">
@@ -20,8 +33,8 @@ export default async function Weather() {
             <div className="font-extrabold text-5xl mt-3">{nowTemp ?? "--"}℃</div>
           </div>
           <Image
-            src="/sunnycloud.svg"
-            alt=""
+            src={getStatusWeather(nowConditionId)}
+            alt={nowWeatherData.weather[0].description}
             width={80}
             height={80}
             className="mt-5 ml-10"
@@ -32,7 +45,7 @@ export default async function Weather() {
         <div className="border-r border-zinc-700 m-2 ml-10 pr-8">
           <div className="text-lg">{forecastData[0].label}</div>
           <div className="flex m-2">
-            <Image src="/sunnycloud.svg" alt="" width={50} height={50} />
+            <Image src={getStatusWeather(tomorrowConditionId)} alt={forecastData[0].description} width={50} height={50} />
             <div className="ml-4">
               <div>{forecastData[0].maxTemp}℃</div>
               <div>{forecastData[0].minTemp}℃</div>
@@ -42,7 +55,7 @@ export default async function Weather() {
         <div className="m-2 pl-5">
           <div className="text-lg">{forecastData[1].label}</div>
           <div className="flex m-2">
-            <Image src="/sunnycloud.svg" alt="" width={50} height={50} />
+            <Image src={getStatusWeather(day_of_tomorrowConditionId)} alt={forecastData[1].description} width={50} height={50} />
             <div className="ml-4">
               <div>{forecastData[1].maxTemp}℃</div>
               <div>{forecastData[1].minTemp}℃</div>

@@ -64,9 +64,13 @@ export default function NextClass() {
         setNextClass(
           todayTimetable.find((item) => Number(item.period) === 3) ?? null,
         );
-      } else {
-        setNextClass(null);
-      }
+      } else if (totalMinutes >= 770 && totalMinutes < 870) {
+        if (todayTimetable.find((item) => Number(item.period) === 4)) {
+          setNextClass(
+            todayTimetable.find((item) => Number(item.period) === 4) ?? null,
+          );
+        } else setNextClass(null);
+      } else setNextClass(null);
     };
 
     updateGreeting(); // 初回実行
