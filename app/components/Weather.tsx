@@ -10,7 +10,6 @@ export default async function Weather() {
   const nowWeatherData = await nowWeatherRes.json();
   const forecastData = await forecastRes.json();
   const nowTemp = Math.round(nowWeatherData.main.temp);
-  console.log(forecastData);
 
   const nowConditionId = nowWeatherData.weather[0].id
   const tomorrowConditionId = forecastData[0].id;
@@ -41,22 +40,22 @@ export default async function Weather() {
           />
         </div>
       </div>
-      <div className="flex mb-4">
-        <div className="border-r border-zinc-700 m-2 ml-10 pr-8">
-          <div className="text-lg">{forecastData[0].label}</div>
-          <div className="flex m-2">
-            <Image src={getStatusWeather(tomorrowConditionId)} alt={forecastData[0].description} width={50} height={50} />
-            <div className="ml-4">
+      <div className="flex h-45">
+        <div className="border-r border-zinc-700 m-2 ml-3 pr-5 pt-3">
+          <div className="text-xl">{forecastData[0].label}</div>
+          <div className="flex m-2 mt-5">
+            <Image src={getStatusWeather(tomorrowConditionId)} alt={forecastData[0].description} width={70} height={70} />
+            <div className="ml-4 text-2xl">
               <div>{forecastData[0].maxTemp}℃</div>
               <div>{forecastData[0].minTemp}℃</div>
             </div>
           </div>
         </div>
-        <div className="m-2 pl-5">
-          <div className="text-lg">{forecastData[1].label}</div>
-          <div className="flex m-2">
-            <Image src={getStatusWeather(day_of_tomorrowConditionId)} alt={forecastData[1].description} width={50} height={50} />
-            <div className="ml-4">
+        <div className="m-2 pl-2 pt-3">
+          <div className="text-xl">{forecastData[1].label}</div>
+          <div className="flex m-2 mt-5">
+            <Image src={getStatusWeather(day_of_tomorrowConditionId)} alt={forecastData[1].description} width={70} height={70} />
+            <div className="ml-4 text-2xl">
               <div>{forecastData[1].maxTemp}℃</div>
               <div>{forecastData[1].minTemp}℃</div>
             </div>

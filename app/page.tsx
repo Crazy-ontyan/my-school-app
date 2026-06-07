@@ -2,6 +2,7 @@ import { Suspense } from "react";
 import NextClass from "./components/NextClass";
 import Timetable from "./components/Timetable";
 import Weather from "./components/Weather";
+import Calendar from "./components/Calendar";
 
 const today = new Date();
 const day = today.getDate();
@@ -23,17 +24,20 @@ export default function Home() {
           </div>
 
           <div className="pl-4 w-[400px] h-[200px]">
-            <Suspense fallback={<LoadingSkeleton/>}>
-              <div className="font-bold text-2xl">時間割</div>
-              <Timetable />
-            </Suspense>
+            <div className="font-bold text-2xl">時間割</div>
+            <Timetable />
           </div>
         </div>
       </div>
-      <div className="w-[400px] m-5 rounded-4xl border border-zinc-700 mt-15 ml-15">
-        <Suspense fallback={<LoadingSkeleton/>} >
-          <Weather />
-        </Suspense>
+      <div className="flex">
+        <div className="w-[400px] m-5 rounded-4xl border border-zinc-700 mt-15 ml-15">
+          <Suspense fallback={<LoadingSkeleton/>} >
+            <Weather />
+          </Suspense>
+        </div>
+        <div className="w-[800px] m-5 rounded-4xl border border-zinc-700 mt-15">
+          <Calendar />
+        </div>
       </div>
     </div>
   );
