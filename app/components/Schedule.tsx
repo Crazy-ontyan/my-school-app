@@ -10,7 +10,8 @@ export default async function Schedule() {
     .order("date");
 
   if (error) {
-    return console.error(error.message);
+    console.error(error.message);
+    return null;
   }
 
   const todaySchedule = schedules.filter((schedule) => {

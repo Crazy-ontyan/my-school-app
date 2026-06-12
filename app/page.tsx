@@ -9,6 +9,7 @@ const day = today.getDate();
 const dayNames = ["日", "月", "火", "水", "木", "金", "土"];
 const today_youbi = dayNames[today.getDay()];
 
+export const dynamic = "force-dynamic";
 
 export default function Home() {
   return (
@@ -17,8 +18,15 @@ export default function Home() {
         <div className="flex items-center space-x-4 w-[80%]">
           <div className="pr-4 w-[400px] h-[200px] border-r border-zinc-700">
             <div className="flex justify-start">
-              <div className="border-r border-zinc-700 font-bold text-6xl text-right pr-4 h-[70px]" id="day">{day}</div>
-              <div className="[writing-mode:vertical-rl] font-bold mt-3 ml-4">{today_youbi}曜日</div>
+              <div
+                className="border-r border-zinc-700 font-bold text-6xl text-right pr-4 h-[70px]"
+                id="day"
+              >
+                {day}
+              </div>
+              <div className="[writing-mode:vertical-rl] font-bold mt-3 ml-4">
+                {today_youbi}曜日
+              </div>
             </div>
             <NextClass />
           </div>
@@ -31,7 +39,7 @@ export default function Home() {
       </div>
       <div className="flex">
         <div className="w-[400px] m-5 rounded-4xl border border-zinc-700 mt-15 ml-15">
-          <Suspense fallback={<LoadingSkeleton/>} >
+          <Suspense fallback={<LoadingSkeleton />}>
             <Weather />
           </Suspense>
         </div>
@@ -41,7 +49,7 @@ export default function Home() {
       </div>
     </div>
   );
-};
+}
 
 function LoadingSkeleton() {
   return (
