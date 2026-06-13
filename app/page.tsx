@@ -3,6 +3,7 @@ import NextClass from "./components/NextClass";
 import Timetable from "./components/Timetable";
 import Weather from "./components/Weather";
 import Calendar from "./components/Calendar";
+import Kondate from "./components/Kondate";
 
 const today = new Date();
 const day = today.getDate();
@@ -29,15 +30,18 @@ export default function Home() {
           </div>
         </div>
       </div>
-      <div className="flex">
-        <div className="w-[400px] m-5 rounded-4xl border border-zinc-700 mt-15 ml-15">
+      <div className="flex w-full">
+        <div className="w-[400px] m-5 rounded-4xl border-2 border-zinc-700 mt-15 ml-15">
           <Suspense fallback={<LoadingSkeleton/>} >
             <Weather />
           </Suspense>
         </div>
-        <div className="w-[800px] m-5 rounded-4xl border border-zinc-700 mt-15">
+        <div className="w-[800px] m-5 rounded-4xl border-2 border-zinc-700 mt-15">
           <Calendar />
         </div>
+      </div>
+      <div className="border-2 rounded-4xl border-zinc-700 mt-15 mx-4">
+        <Kondate />
       </div>
     </div>
   );

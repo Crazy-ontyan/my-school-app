@@ -1,9 +1,15 @@
 
+import { headers } from "next/headers";
 import Image from "next/image";
 
 export default async function Weather() {
-  const nowWeatherRes = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || ''}/api/nowWeather`);
-  const forecastRes = await fetch(`${process.env.NEXT_PUBLIC_BASE_URL || ''}/api/forecast`);
+  const headersList = await headers();
+  const host = headersList.get("host");
+  const protocol = process.env.NODE_ENV === "development" ? "http" : "https";
+  const baseUrl = `${protocol}://${host}`;
+
+  const nowWeatherRes = await fetch(`${baseUrl}/api/nowWeather`);
+  const forecastRes = await fetch(`${baseUrl}/api/forecast`);
 
   if(!nowWeatherRes.ok) return <div>今の天気を取得できませんでした</div>;
   if(!forecastRes.ok) return <div>天気予報を取得できませんでした</div>;
